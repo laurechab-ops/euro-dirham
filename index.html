@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Euro ⇄ Dirham</title>
-<meta name="theme-color" content="#00463c">
+<meta name="theme-color" content="#b0125f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Euro ⇄ AED">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--g:#00463c;--g2:#0b5a4e;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#10201c,#e8f0ec);--mute:light-dark(#55665f,#9fb3ab);--rule:light-dark(#dfe6e2,#21332e);--panel:light-dark(#f2f6f3,#12221e)}
+:root{color-scheme:light dark;--g:#b0125f;--g2:#d42a7f;--lime:#ffd6ea;--coral:light-dark(#e0187a,#ff5aa8);--bg:light-dark(#fff7fb,#1a0a12);--ink:light-dark(#2b0d1c,#fbe9f2);--mute:light-dark(#7b5367,#d3a6bd);--rule:light-dark(#f4d6e5,#3b1729);--panel:light-dark(#ffe8f3,#2a0f1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -27,25 +27,25 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.0
 h2{font-size:clamp(24px,4vw,34px);margin-bottom:14px}
 .top{background:var(--g);color:#fff;padding-top:max(clamp(24px,4vw,56px),env(safe-area-inset-top,0px))}
 .top h1{font-size:20px;color:var(--lime);margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.top h1 small{font:500 14px Inter,sans-serif;color:#b9d6cb}
+.top h1 small{font:500 14px Inter,sans-serif;color:#ffd6ea}
 .conv{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:#fff;color:#0c1f1a;border-radius:18px;padding:12px 18px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:#fff;color:#2b0d1c;border-radius:18px;padding:12px 18px}
 .row:focus-within{outline:3px solid var(--lime);outline-offset:2px}
 .cur{display:grid;gap:2px;width:72px}
 .cur b{font:700 26px "Inter Tight",sans-serif}
-.cur span{font-size:13px;color:#4f625b}
+.cur span{font-size:13px;color:#8a4f6d}
 .row input{width:100%;border:0;background:none;font:700 clamp(36px,9vw,56px)/1.1 "Inter Tight",sans-serif;color:inherit;text-align:right;padding:6px 0;outline:none;font-variant-numeric:tabular-nums}
 .mid{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 4px;color:var(--lime);font-size:15px}
 .mid strong{font-weight:600;color:#fff}
 .fees{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.fees>span{color:#b9d6cb;font-size:14px;margin-right:4px;flex-basis:100%}
+.fees>span{color:#ffd6ea;font-size:14px;margin-right:4px;flex-basis:100%}
 .fees label{position:relative}
 .fees input{position:absolute;opacity:0;inset:0;margin:0}
-.fees label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #4f8a7c;color:#fff;font-weight:500;cursor:pointer}
+.fees label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #f48cbd;color:#fff;font-weight:500;cursor:pointer}
 .fees input:checked+span{background:var(--lime);border-color:var(--lime);color:var(--g)}
 .fees input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.note{margin-top:14px;font-size:14px;color:#b9d6cb;max-width:62ch}
-.note.warn{color:var(--coral);font-weight:600}
+.note{margin-top:14px;font-size:14px;color:#ffd6ea;max-width:62ch}
+.note.warn{color:#fff;background:#6d0a3a;padding:8px 12px;border-radius:10px;font-weight:600}
 .tool{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--g2);color:#fff;cursor:pointer}
 button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
