@@ -7,3 +7,7 @@ Convertisseur euro ⇄ dirham des Émirats (AED) pour téléphone.
 - S'ajoute à l'écran d'accueil comme une application.
 
 Une seule page statique (`index.html`), sans compilation : elle est servie par GitHub Pages.
+
+## Ma journée (`agenda/`)
+
+Agenda du jour pour téléphone : rendez-vous avec notes, tâches à cocher, report des tâches non terminées, semaine en un coup d'œil. Les données restent dans le navigateur du téléphone (localStorage), avec sauvegarde et restauration par fichier.
