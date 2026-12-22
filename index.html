@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Euro ⇄ Dirham</title>
+<meta name="theme-color" content="#00463c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Euro ⇄ AED">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--g2:#0b5a4e;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#10201c,#e8f0ec);--mute:light-dark(#55665f,#9fb3ab);--rule:light-dark(#dfe6e2,#21332e);--panel:light-dark(#f2f6f3,#12221e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,4vw,34px);margin-bottom:14px}
+.top{background:var(--g);color:#fff;padding-top:max(clamp(24px,4vw,56px),env(safe-area-inset-top,0px))}
+.top h1{font-size:20px;color:var(--lime);margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1 small{font:500 14px Inter,sans-serif;color:#b9d6cb}
+.conv{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:#fff;color:#0c1f1a;border-radius:18px;padding:12px 18px}
+.row:focus-within{outline:3px solid var(--lime);outline-offset:2px}
+.cur{display:grid;gap:2px;width:72px}
+.cur b{font:700 26px "Inter Tight",sans-serif}
+.cur span{font-size:13px;color:#4f625b}
+.row input{width:100%;border:0;background:none;font:700 clamp(36px,9vw,56px)/1.1 "Inter Tight",sans-serif;color:inherit;text-align:right;padding:6px 0;outline:none;font-variant-numeric:tabular-nums}
+.mid{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 4px;color:var(--lime);font-size:15px}
+.mid strong{font-weight:600;color:#fff}
+.fees{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fees>span{color:#b9d6cb;font-size:14px;margin-right:4px;flex-basis:100%}
+.fees label{position:relative}
+.fees input{position:absolute;opacity:0;inset:0;margin:0}
+.fees label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #4f8a7c;color:#fff;font-weight:500;cursor:pointer}
+.fees input:checked+span{background:var(--lime);border-color:var(--lime);color:var(--g)}
+.fees input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.note{margin-top:14px;font-size:14px;color:#b9d6cb;max-width:62ch}
+.note.warn{color:var(--coral);font-weight:600}
+.tool{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--g2);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 4px;border-bottom:1px solid var(--rule);text-align:right}
+th{font-weight:600;color:var(--mute);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--panel)}
+td b{font-weight:600}
+.chart{background:var(--panel);border-radius:18px;padding:16px}
+svg{display:block;width:100%;height:240px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:16px}
+.figs div{border-top:2px solid var(--rule);padding-top:8px}
+.figs b{display:block;font:700 26px "Inter Tight",sans-serif}
+.figs span{color:var(--mute);font-size:14px}
+.down{color:var(--coral)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;color:var(--mute)}
+.info h3{color:var(--ink);font:700 18px "Inter Tight",sans-serif;margin:0 0 6px}
+.info p{margin:0}
+.lower{border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:no-preference){.row input{transition:color .15s}}
+</style>
+</head>
+<body>
+<header class="top band">
+<div class="wrap">
+<h1>Euro ⇄ Dirham <small id="stamp">Taux du 22 déc. 2026</small></h1>
+<form class="conv" id="form" autocomplete="off">
+<label class="row" for="aed"><span class="cur"><b>AED</b><span>Dirham</span></span><input id="aed" inputmode="decimal" enterkeyhint="done" aria-label="Montant en dirhams" value="399"></label>
+<div class="mid"><span id="r1">1 € = 3,9243 AED</span><strong id="r2">1 AED = 0,25482 €</strong></div>
+<label class="row" for="eur"><span class="cur"><b>€</b><span>Euro</span></span><input id="eur" inputmode="decimal" enterkeyhint="done" aria-label="Montant en euros"></label>
+</form>
+<div class="fees" role="radiogroup" aria-label="Frais de change">
+<span>Frais de change de votre banque</span>
+<label><input type="radio" name="fee" id="fee0" value="0" checked><span>Aucun (taux du marché)</span></label>
+<label><input type="radio" name="fee" id="fee1" value="1"><span>1 %</span></label>
+<label><input type="radio" name="fee" id="fee2" value="2"><span>2 %</span></label>
+<label><input type="radio" name="fee" id="fee3" value="3"><span>3 %</span></label>
+</div>
+<p class="note" id="feeNote">Taux moyen du marché, sans marge : c'est le plus précis, celui que voient Wise ou Revolut avant leurs frais.</p>
+<p class="note" id="live">Mise à jour du taux…</p>
+<div class="tool"><button type="button" id="reload">Actualiser le taux</button><button type="button" id="copy">Copier le résultat</button><button type="button" id="clear">Effacer</button></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>Prix courants</h2>
+<div class="grid2">
+<table><thead><tr><th>Dirhams</th><th>Euros</th></tr></thead><tbody id="tA"></tbody></table>
+<table><thead><tr><th>Euros</th><th>Dirhams</th></tr></thead><tbody id="tE"></tbody></table>
+</div>
+</div>
+</section>
+
+<section class="band lower">
+<div class="wrap">
+<h2 id="trendTitle">L'euro a perdu 4,7 % face au dirham en deux mois</h2>
+<div class="chart"><svg id="svg" role="img" aria-label="Évolution du nombre de dirhams pour 1 euro sur 60 jours"></svg></div>
+<div class="figs" id="figs"></div>
+</div>
+</section>
+
+<section class="band lower">
+<div class="wrap info">
+<div><h3>Pourquoi c'est précis</h3><p>Le dirham est fixé au dollar (1 USD = 3,6725 AED) depuis 1997. Le taux euro-dirham suit donc l'euro-dollar : l'appli récupère à chaque ouverture le taux moyen du marché publié le jour même.</p></div>
+<div><h3>Sur place</h3><p>Payez toujours en dirhams, jamais « en euros » quand le terminal le propose : la conversion du commerçant coûte souvent 3 à 7 %.</p></div>
+<div><h3>Sur votre téléphone</h3><p>Dans Safari : bouton Partager, puis « Sur l'écran d'accueil ». Dans Chrome : menu, puis « Ajouter à l'écran d'accueil ». Elle s'ouvre alors comme une application, même hors connexion avec le dernier taux connu.</p></div>
+</div>
+</section>
+
+<script>
+{
+const HIST=[["2026-10-23",4.118203],["2026-10-24",4.114699],["2026-10-25",4.114073],["2026-10-26",4.121225],["2026-10-27",4.1029],["2026-10-28",4.084537],["2026-10-29",4.092407],["2026-10-30",4.10788],["2026-10-31",4.099243],["2026-11-01",4.114695],["2026-11-02",4.107291],["2026-11-03",4.110525],["2026-11-04",4.124715],["2026-11-05",4.135578],["2026-11-06",4.112126],["2026-11-07",4.091268],["2026-11-08",4.094657],["2026-11-09",4.09856],["2026-11-10",4.12338],["2026-11-11",4.099299],["2026-11-12",4.068112],["2026-11-13",4.061274],["2026-11-14",4.047503],["2026-11-15",4.047851],["2026-11-16",4.047898],["2026-11-17",4.042663],["2026-11-18",4.032144],["2026-11-19",4.027758],["2026-11-20",4.034702],["2026-11-21",4.028005],["2026-11-22",4.028719],["2026-11-23",4.040026],["2026-11-24",4.008878],["2026-11-25",4.018925],["2026-11-26",4.031348],["2026-11-27",4.029991],["2026-11-28",4.016],["2026-11-29",4.02065],["2026-11-30",4.009051],["2026-12-01",3.988634],["2026-12-02",3.979526],["2026-12-04",3.97009],["2026-12-05",3.976328],["2026-12-06",3.977417],["2026-12-07",3.977668],["2026-12-08",3.986926],["2026-12-09",3.991063],["2026-12-10",3.982281],["2026-12-11",3.967261],["2026-12-12",3.961316],["2026-12-13",3.961255],["2026-12-14",3.95024],["2026-12-15",3.95432],["2026-12-16",3.931114],["2026-12-17",3.921494],["2026-12-18",3.940042],["2026-12-19",3.917595],["2026-12-20",3.918915],["2026-12-21",3.92332],["2026-12-22",3.924268]];
+let hist=HIST.slice();
+let rate=hist[hist.length-1][1], rateDate=hist[hist.length-1][0];
+let last='aed';
+const $=i=>document.getElementById(i);
+const aed=$('aed'),eur=$('eur');
+const nf=(d)=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=v=>nf(2).format(v);
+const parse=s=>{s=String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(s===''||s==='.')return NaN;return Number(s)};
+const fee=()=>Number(document.querySelector('input[name=fee]:checked').value)/100;
+const MONTHS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fdate=(s,y)=>{const[a,b,c]=s.split('-').map(Number);return c+' '+MONTHS[b-1]+(y?' '+a:'')};
+const localToday=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const daysBetween=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i==1?x-1:+x)))/864e5);
+
+// AED -> EUR: you pay the fee on top. EUR -> AED: the fee is taken off what you get.
+function fromAed(){const v=parse(aed.value);eur.value=isFinite(v)?money(v/rate*(1+fee())):'';}
+function fromEur(){const v=parse(eur.value);aed.value=isFinite(v)?money(v*rate*(1-fee())):'';}
+function recalc(){last==='aed'?fromAed():fromEur();save()}
+
+function header(){
+  $('r1').textContent='1 € = '+nf(4).format(rate)+' AED';
+  $('r2').textContent='1 AED = '+nf(5).format(1/rate)+' €';
+  const age=daysBetween(rateDate,localToday());
+  $('stamp').textContent='Taux du '+fdate(rateDate,true);
+  const n=$('feeNote'),f=fee();
+  if(age>2){n.className='note warn';n.textContent='Attention : ce taux date de '+age+' jours. Vérifiez votre connexion puis touchez « Actualiser le taux ».';return}
+  n.className='note';
+  n.textContent=f?'Avec '+(f*100)+' % de frais : en dirhams → euros, c\u2019est ce que votre carte vous débitera ; en euros → dirhams, ce que vous recevrez.':'Taux moyen du marché, sans marge : c\u2019est le plus précis, celui que voient Wise ou Revolut avant leurs frais.';
+}
+
+function tables(){
+  const f=fee();
+  const A=[5,10,20,50,100,200,500,1000,2000];
+  const E=[10,20,50,100,200,500,1000,2000];
+  $('tA').innerHTML=A.map(a=>'<tr data-a="'+a+'"><td><b>'+nf(0).format(a)+'</b> AED</td><td>'+money(a/rate*(1+f))+' €</td></tr>').join('');
+  $('tE').innerHTML=E.map(e=>'<tr data-e="'+e+'"><td><b>'+nf(0).format(e)+'</b> €</td><td>'+money(e*rate*(1-f))+' AED</td></tr>').join('');
+}
+
+const svg=$('svg');
+function draw(){
+  const W=svg.clientWidth||600,H=240,pl=8,pr=58,pt=14,pb=26;
+  const ys=hist.map(h=>h[1]);let lo=Math.min(...ys),hi=Math.max(...ys);const pad=(hi-lo)*.12||.01;lo-=pad;hi+=pad;
+  const x=i=>pl+(W-pl-pr)*i/(hist.length-1),y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+  const pts=hist.map((h,i)=>x(i).toFixed(1)+','+y(h[1]).toFixed(1));
+  const n=hist.length-1,lastY=y(hist[n][1]);
+  const ticks=[hi-pad,(hi+lo)/2,lo+pad];
+  const ink=getComputedStyle(document.body).color;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.innerHTML=ticks.map(t=>'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--rule)"/><text x="'+(W-pr+8)+'" y="'+(y(t)+4)+'" font-size="13" fill="var(--mute)">'+nf(3).format(t)+'</text>').join('')
+   +'<polyline points="'+pl+','+(H-pb)+' '+pts.join(' ')+' '+x(n)+','+(H-pb)+'" fill="var(--g)" fill-opacity=".12" stroke="none"/>'
+   +'<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linejoin="round"/>'
+   +'<circle cx="'+x(n)+'" cy="'+lastY+'" r="5" fill="var(--coral)"/>'
+   +'<text x="'+pl+'" y="'+(H-6)+'" font-size="13" fill="var(--mute)">'+fdate(hist[0][0])+'</text>'
+   +'<text x="'+(W-pr)+'" y="'+(H-6)+'" font-size="13" fill="var(--mute)" text-anchor="end">'+fdate(hist[n][0])+'</text>';
+  svg.style.color=ink;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function trend(){
+  const first=hist[0][1],now=hist[hist.length-1][1];
+  const ch=(now/first-1)*100;
+  const ys=hist.map(h=>h[1]);
+  const days=daysBetween(hist[0][0],hist[hist.length-1][0]);
+  const span=days>=55?'en deux mois':'en '+days+' jours';
+  $('trendTitle').textContent=Math.abs(ch)<.3?'Le taux est stable '+span:(ch<0?'L\u2019euro a perdu ':'L\u2019euro a gagné ')+nf(1).format(Math.abs(ch))+' % face au dirham '+span;
+  const figs=[[nf(4).format(now),'AED pour 1 € aujourd\u2019hui'],[nf(4).format(first),'AED pour 1 € le '+fdate(hist[0][0])],[nf(4).format(Math.max(...ys)),'plus haut sur la période'],[nf(4).format(Math.min(...ys)),'plus bas sur la période']];
+  $('figs').innerHTML=figs.map((f,i)=>'<div><b'+(i==0&&ch<0?' class="down"':'')+'>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
+}
+
+function save(){try{localStorage.setItem('fx-eur-aed',JSON.stringify({last,v:last==='aed'?aed.value:eur.value,fee:fee()*100}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('fx-eur-aed')||'null');if(!s)return;last=s.last==='eur'?'eur':'aed';(last==='aed'?aed:eur).value=String(s.v||'');const r=$('fee'+(s.fee|0));if(r)r.checked=true}catch(e){}}
+
+function render(){header();recalc();tables();trend();draw()}
+
+aed.addEventListener('input',()=>{last='aed';fromAed();save()});
+eur.addEventListener('input',()=>{last='eur';fromEur();save()});
+for(const i of [aed,eur]){i.addEventListener('focus',()=>i.select());i.addEventListener('blur',()=>{const v=parse(i.value);if(isFinite(v))i.value=money(v)})}
+document.querySelectorAll('input[name=fee]').forEach(r=>r.addEventListener('change',()=>{header();recalc();tables()}));
+$('form').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
+const pick=(el,val)=>{last=el===aed?'aed':'eur';el.value=money(val);recalc();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('tA').addEventListener('click',e=>{const t=e.target.closest('tr');if(t)pick(aed,+t.dataset.a)});
+$('tE').addEventListener('click',e=>{const t=e.target.closest('tr');if(t)pick(eur,+t.dataset.e)});
+$('clear').addEventListener('click',()=>{aed.value='';eur.value='';save();aed.focus()});
+$('copy').addEventListener('click',async()=>{const b=$('copy');const txt=aed.value+' AED = '+eur.value+' € (taux du '+fdate(rateDate,true)+(fee()?', frais '+fee()*100+' %':'')+')';try{await navigator.clipboard.writeText(txt);b.textContent='Copié'}catch(e){b.textContent='Copie impossible'}setTimeout(()=>b.textContent='Copier le résultat',1600)});
+
+load();render();
+
+// Live rate: the source publishes a new daily rate; fetch both mirrors and keep the freshest.
+const SRC=['https://latest.currency-api.pages.dev/v1/currencies/eur.min.json','https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json'];
+const okDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
+const getJSON=async(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);try{const r=await fetch(u,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function mergeHist(extra){const m=new Map(hist);for(const[d,v]of extra)if(okDate(d)&&v>0)m.set(d,v);hist=[...m].sort((x,y)=>x[0]<y[0]?-1:1).slice(-60)}
+function useRate(d,v){if(okDate(d)&&v>0&&d>=rateDate){rate=v;rateDate=d}mergeHist([[d,v]])}
+const st=$('live');
+async function refresh(){
+  st.textContent='Mise à jour du taux…';
+  const res=await Promise.allSettled(SRC.map(u=>getJSON(u)));
+  const got=res.filter(r=>r.status==='fulfilled'&&r.value&&r.value.eur&&+r.value.eur.aed>0).map(r=>[r.value.date,+r.value.eur.aed]).filter(r=>okDate(r[0])).sort((x,y)=>x[0]<y[0]?1:-1);
+  if(got.length){useRate(got[0][0],got[0][1]);store.set('fx-latest',got[0]);const n=new Date();st.textContent='Taux vérifié à '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+' · nouveau taux publié chaque jour';render();fillGaps()}
+  else{st.textContent='Hors connexion : dernier taux connu utilisé.'}
+}
+// Days between the built-in history and today, fetched once and kept on the phone.
+async function fillGaps(){
+  const cache=store.get('fx-hist')||[];mergeHist(cache.filter(r=>Array.isArray(r)).map(r=>[r[0],+r[1]]));
+  const have=new Set(hist.map(h=>h[0]));const miss=[];
+  const d=new Date(rateDate+'T12:00:00Z');
+  for(let i=1;i<60&&miss.length<20;i++){const x=new Date(d-i*864e5);const k=x.toISOString().slice(0,10);if(k<HIST[0][0]&&hist.length>=60)break;if(!have.has(k))miss.push(k)}
+  if(!miss.length){render();return}
+  const add=[];
+  await Promise.allSettled(miss.map(async k=>{const[y,m,dd]=k.split('-').map(Number);const j=await getJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@'+y+'.'+m+'.'+dd+'/v1/currencies/eur.min.json');if(j&&j.eur&&+j.eur.aed>0&&j.date===k)add.push([k,+j.eur.aed])}));
+  mergeHist(add);store.set('fx-hist',[...cache,...add].slice(-90));render();
+}
+{const c=store.get('fx-latest');if(Array.isArray(c))useRate(c[0],+c[1]);const h=store.get('fx-hist');if(Array.isArray(h))mergeHist(h.map(r=>[r[0],+r[1]]))}
+render();refresh();
+$('reload').addEventListener('click',refresh);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
+}
+</script>
+
+</body>
+</html>
